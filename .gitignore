@@ -1,0 +1,8 @@
+﻿venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+uploaded_resumes/
+node_modules/
+dist/
