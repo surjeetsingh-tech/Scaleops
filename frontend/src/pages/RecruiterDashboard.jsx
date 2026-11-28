@@ -244,7 +244,7 @@ export default function RecruiterDashboard() {
                           </td> */}
                           <td>
                           <a
-                         href={`http://localhost:8000/${app.resume_path.replace(/\\/g, '/')}`}
+                         href={`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/${app.resume_path.replace(/\\/g, '/')}`}
                          target="_blank"
                          rel="noopener noreferrer"
                          className="btn btn-sm btn-outline-dark fw-semibold d-inline-flex align-items-center gap-1"
