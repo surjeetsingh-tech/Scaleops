@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import AuthPage from './pages/AuthPage';
 import CandidateDashboard from './pages/CandidateDashboard';
@@ -7,7 +7,7 @@ import RecruiterDashboard from './pages/RecruiterDashboard';
 function ProtectedRoute({ children, allowedRole }) {
   const { user } = useAuth();
 
-  if (!user) {
+  if (!tokenCheck(user)) {
     return <Navigate to="/" replace />;
   }
 
@@ -16,6 +16,10 @@ function ProtectedRoute({ children, allowedRole }) {
   }
 
   return children;
+}
+
+function tokenCheck(user) {
+  return Boolean(user && user.token);
 }
 
 function PublicRoute({ children }) {
@@ -29,7 +33,7 @@ function PublicRoute({ children }) {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Routes>
           <Route
             path="/"
@@ -57,7 +61,7 @@ export default function App() {
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </BrowserRouter>
+      </HashRouter>
     </AuthProvider>
   );
 }
